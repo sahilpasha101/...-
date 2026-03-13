@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Amyrah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f0f1a;
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+#envelope{
+width:200px;
+height:120px;
+background:#ff4d6d;
+position:relative;
+cursor:pointer;
+border-radius:6px;
+}
+
+#envelope:before{
+content:"";
+position:absolute;
+top:-60px;
+left:0;
+width:0;
+height:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:60px solid #ff4d6d;
+}
+
+#letter{
+display:none;
+max-width:300px;
+animation:fade 2s;
+}
+
+h1{
+font-size:36px;
+color:#ff9fb2;
+}
+
+#typing{
+font-size:20px;
+margin-top:10px;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:18px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="envelope" onclick="openLetter()"></div>
+
+<div id="letter">
+<h1>Happy Birthday Amyrah</h1>
+<p id="typing"></p>
+</div>
+
+<script>
+
+const text="Even if we haven't met for a long time, you are still very special to me. I hope your life is filled with happiness and beautiful moments.";
+
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+
+function openLetter(){
+document.getElementById("envelope").style.display="none";
+document.getElementById("letter").style.display="block";
+type();
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+setTimeout(function(){
+h.remove();
+},6000);
+
+}
+
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
